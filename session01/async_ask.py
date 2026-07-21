@@ -2,7 +2,7 @@ import asyncio
 import time
 import httpx
 
-QUERIES = ["fastapi", "httpx", "pydantic", "tavily", "next.js"]
+QUERIES = ["fastapi"]
 
 async def fetch(client: httpx.AsyncClient, query: str) -> str:
     """ Make one async HTTP GET and return a short summary line."""
@@ -11,8 +11,8 @@ async def fetch(client: httpx.AsyncClient, query: str) -> str:
         params={"q": query, "per_page": 1},
     )
     result.raise_for_status()
-    total = result.json()["total_count"]
-    return f"{query} -> {total}:, repos"
+    results = result.json()
+    return results 
 
 async def slow_way(client: httpx.AsyncClient) -> None:
     for q in QUERIES:
